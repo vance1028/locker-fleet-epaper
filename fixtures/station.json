@@ -1,0 +1,186 @@
+{
+  "parameters": {
+    "cabinet": {
+      "north": {
+        "bays": [
+          "n1",
+          "n2"
+        ],
+        "display": "old7",
+        "canSplit": false
+      },
+      "east": {
+        "bays": [
+          "e1",
+          "e2"
+        ],
+        "display": "new8",
+        "canSplit": true
+      }
+    },
+    "cover": {
+      "one": 1,
+      "from": 16,
+      "until": 42
+    },
+    "prior": {
+      "ticket": "old-A",
+      "asset": "spanner-7",
+      "bay": "n1",
+      "heldThrough": 33
+    },
+    "next": {
+      "id": "new-L",
+      "size": "long",
+      "by": 39
+    },
+    "transfer": {
+      "updateMs": 12,
+      "moveMs": 7,
+      "carryBackup": "n1"
+    },
+    "temporary": {
+      "number": 1,
+      "visibleFrom": 16,
+      "expires": 42,
+      "canCover": [
+        "old7"
+      ],
+      "movingToEast": 7,
+      "permanentEastReadyAt": 28
+    },
+    "around": {
+      "longBays": [
+        "n1",
+        "n2"
+      ],
+      "borrowerOldCanConfirmMove": true,
+      "moveConfirmLatest": 25
+    }
+  },
+  "devices": [
+    [
+      "old-screen",
+      "line",
+      6
+    ],
+    [
+      "new-screen",
+      "binary",
+      8
+    ],
+    [
+      "latch",
+      "udp",
+      4
+    ],
+    [
+      "console",
+      "binary",
+      9
+    ]
+  ],
+  "events": [
+    [
+      1,
+      "old-screen",
+      "display",
+      {
+        "screen": "old7",
+        "zone": "full",
+        "generation": 6,
+        "current": "seat17",
+        "optical": true,
+        "at": 1
+      }
+    ],
+    [
+      5,
+      "console",
+      "pickup",
+      {
+        "terminal": "left",
+        "receipt": "old-A",
+        "asset": "spanner-7",
+        "bay": "n1",
+        "actual": false
+      }
+    ],
+    [
+      11,
+      "latch",
+      "tray",
+      {
+        "bay": "n1",
+        "weight": 1.65,
+        "tags": [
+          "spanner-7"
+        ],
+        "at": 11
+      }
+    ],
+    [
+      17,
+      "old-screen",
+      "display",
+      {
+        "screen": "old7",
+        "zone": "full",
+        "generation": 6,
+        "current": "seat17",
+        "optical": false,
+        "at": 17
+      }
+    ],
+    [
+      22,
+      "new-screen",
+      "display",
+      {
+        "screen": "new8",
+        "zone": "e1",
+        "generation": 8,
+        "current": "spare",
+        "optical": true,
+        "at": 22
+      }
+    ],
+    [
+      23,
+      "console",
+      "pickup",
+      {
+        "terminal": "left",
+        "receipt": "old-A",
+        "asset": "spanner-7",
+        "bay": "e1",
+        "actual": false,
+        "phase": "move-received"
+      }
+    ],
+    [
+      26,
+      "latch",
+      "door",
+      {
+        "bay": "n1",
+        "lockBoot": 4,
+        "unlatched": true,
+        "at": 26
+      }
+    ],
+    [
+      30,
+      "latch",
+      "tray",
+      {
+        "bay": "e1",
+        "weight": 1.65,
+        "tags": [
+          "spanner-7"
+        ],
+        "at": 30
+      }
+    ]
+  ]
+}
